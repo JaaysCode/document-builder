@@ -1,0 +1,54 @@
+{
+  "title": "Certificación Laboral",
+  "type": "object",
+  "properties": {
+    "company": { "type": "string", "title": "Company name" },
+    "company_nit": { "type": "string", "title": "Company NIT" },
+    "name": { "type": "string", "title": "Employee name" },
+    "cc": { "type": "string", "title": "Employee ID" },
+    "entry_date": { "type": "string", "format": "date", "title": "Entry date" },
+    "retirment_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Retirment date"
+    },
+    "position": { "type": "string", "title": "Position" },
+    "salary": { "type": "string", "title": "Salary" },
+    "performance": { "type": "string", "title": "Performance" },
+    "city": { "type": "string", "title": "City" },
+    "day": { "type": "string", "title": "Day" },
+    "month": { "type": "string", "title": "Month" },
+    "year": { "type": "string", "title": "Year" },
+    "signature": { "type": "string", "title": "Signature" },
+    "name_representative": {
+      "type": "string",
+      "title": "Name of representative"
+    },
+    "position_representative": {
+      "type": "string",
+      "title": "Position of representative"
+    },
+    "phone": { "type": "string", "title": "Contact Telephone" },
+    "email": { "type": "string", "title": "Contact Email" }
+  },
+  "required": [
+    "company",
+    "company_nit",
+    "name",
+    "cc",
+    "entry_date",
+    "retirment_date",
+    "position",
+    "salary",
+    "performance",
+    "city",
+    "day",
+    "month",
+    "year",
+    "signature",
+    "name_representative",
+    "position_representative",
+    "phone",
+    "email"
+  ]
+}

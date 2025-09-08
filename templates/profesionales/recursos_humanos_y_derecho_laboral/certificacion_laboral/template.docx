@@ -1,0 +1,13 @@
+La empresa {{company}}, identificada con NIT {{company_nit}}, certifica que el(la) señor(a) {{name}}, identificado(a) con cédula de ciudadanía No. {{cc}}, laboró en nuestra compañía desde el {{entry_date}} hasta el {{retirment_date}}, desempeñando el cargo de {{position}}.
+
+Durante su permanencia, el(la) trabajador(a) devengó un salario mensual de {{salary}} y cumplió con sus funciones de manera {{performance}}.
+
+Esta certificación se expide a solicitud del interesado, en {{city}}, a los {{day}} días del mes de {{month}} de {{year}}.
+
+Atentamente,
+
+{{signature}}
+{{name_representative}}
+{{position_representative}}
+{{phone}}
+{{email}}

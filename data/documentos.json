@@ -1,0 +1,12 @@
+[
+  {
+    "category": "Recursos humanos, derecho laboral",
+    "subcategories": [
+      {
+        "title": "Llamado de atención laboral",
+        "slug": "llamado-de-atencion-laboral"
+      },
+      { "title": "Certificación laboral", "slug": "certificacion-laboral" }
+    ]
+  }
+]
