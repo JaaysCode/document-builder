@@ -7,8 +7,8 @@ export async function POST(request: Request) {
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
-      user: "pdfbuilderjp@gmail.com",
-      pass: "pdfbuilder123",
+      user: "jpcardonab0520@gmail.com",
+      pass: "Denverelgato1612*",
     },
   });
 

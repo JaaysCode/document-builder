@@ -1,11 +1,9 @@
 'use client';
 
 import documentos from "@/../data/documentos.json";
-import CertificacionLaboralForm from "@/components/forms/CertificacionLaboralForm";
+import CertificacionLaboralForm, { getTemplate } from "@/components/forms/CertificacionLaboralForm";
 import Navbar from "@/components/navbar/Navbar";
 import { useState } from "react";
-
-
 export default function Documents() {
     const [showCertForm, setShowCertForm] = useState(false);
 
@@ -14,7 +12,6 @@ export default function Documents() {
         setShowCertForm(true);
     }
 
-    // Render category list, but intercept click for Certificación laboral
     return (
         <>
             <Navbar />
@@ -49,10 +46,30 @@ export default function Documents() {
                     ))}
                 </div>
             ) : (
-                <CertificacionLaboralForm onSubmit={(values) => {
-                    // Aquí puedes manejar la generación del documento
-                    alert("Datos enviados: " + JSON.stringify(values, null, 2));
-                }} />
+                <CertificacionLaboralForm 
+                    onSubmit={async (values) => {
+                        try {
+                            const res = await fetch("/api/generate", {
+                                method: "POST",
+                                headers: { "Content-Type" : "application/json"},
+                                body: JSON.stringify({
+                                    ...values,
+                                    text: getTemplate(values),
+                                    email: "jpcardonab0520@gmail.com",
+                                }),
+                            });
+
+                            const result = await res.json();
+                            if (result.ok) {
+                                alert("Documento enviado a tu correo");
+                            } else {
+                                alert("Error al enviar el documento.");
+                            }
+                        } catch (error) {
+                            alert("Ocurrió un error al conectar con el servidor.");
+                        }
+                    }}
+                />
             )}
         </>
     );

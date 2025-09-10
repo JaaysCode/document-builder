@@ -41,7 +41,7 @@ const steps = [
     },
 ];
 
-function getTemplate(values: typeof initialValues) {
+export function getTemplate(values: typeof initialValues) {
     if (values.activo === "activo") {
         return `La empresa ${values.empresa}, identificada con NIT ${values.nit_empresa}, certifica que el(la) señor(a) ${values.nombre}, identificado(a) con cédula de ciudadanía No. ${values.cedula}, laboró en nuestra compañía desde el ${values.fecha_ingreso} desempeñando el cargo de ${values.cargo}.
 
