@@ -7,13 +7,12 @@ export async function POST(request: Request) {
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
-      user: "jpcardonab0520@gmail.com",
-      pass: "Denverelgato1612*",
+      user: "documentbuilder51@gmail.com",
     },
   });
 
   await transporter.sendMail({
-    from: "pdfbuilderjp@gmail.com",
+    from: "documentbuilder51@gmail.com",
     to: data.email,
     subject: "Certificación laboral",
     text: "Adjunto el documento solicitado",

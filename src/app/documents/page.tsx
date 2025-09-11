@@ -46,16 +46,16 @@ export default function Documents() {
                     ))}
                 </div>
             ) : (
-                <CertificacionLaboralForm 
+                <CertificacionLaboralForm
                     onSubmit={async (values) => {
                         try {
                             const res = await fetch("/api/generate", {
                                 method: "POST",
-                                headers: { "Content-Type" : "application/json"},
+                                headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify({
                                     ...values,
                                     text: getTemplate(values),
-                                    email: "jpcardonab0520@gmail.com",
+                                    email: "documentbuilder51@gmail.com", //email de destino seria el de mauricio
                                 }),
                             });
 
@@ -66,6 +66,7 @@ export default function Documents() {
                                 alert("Error al enviar el documento.");
                             }
                         } catch (error) {
+                            console.log(error);
                             alert("Ocurrió un error al conectar con el servidor.");
                         }
                     }}

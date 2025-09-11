@@ -1,7 +1,6 @@
 import { Document, Packer, Paragraph, TextRun } from "docx";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import PDFDocument from "pdfkit";
 
 export async function POST(request: Request) {
   const data = await request.json();
@@ -21,13 +20,13 @@ export async function POST(request: Request) {
   const docxBuffer = await Packer.toBuffer(doc);
 
   // Generar PDF
-  const pdfDoc = new PDFDocument();
-  const pdfChunks: Buffer[] = [];
-  pdfDoc.on("data", (chunk: Buffer) => pdfChunks.push(chunk));
-  pdfDoc.text(data.text);
-  pdfDoc.end();
-  await new Promise((resolve) => pdfDoc.on("end", resolve));
-  const pdfBuffer = Buffer.concat(pdfChunks);
+  // const pdfDoc = new PDFDocument();
+  // const pdfChunks: Buffer[] = [];
+  // pdfDoc.on("data", (chunk: Buffer) => pdfChunks.push(chunk));
+  // pdfDoc.text(data.text);
+  // pdfDoc.end();
+  // await new Promise((resolve) => pdfDoc.on("end", resolve));
+  // const pdfBuffer = Buffer.concat(pdfChunks);
 
   // Enviar email
   const transporter = nodemailer.createTransport({
@@ -45,7 +44,7 @@ export async function POST(request: Request) {
     text: "Adjunto el documento solicitado.",
     attachments: [
       { filename: "certificacion.docx", content: docxBuffer },
-      { filename: "certificacion.pdf", content: pdfBuffer },
+      // { filename: "certificacion.pdf", content: pdfBuffer },
     ],
   });
 
